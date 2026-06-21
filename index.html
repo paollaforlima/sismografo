@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador da Escala Richter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Cena de fundo -->
+  <div class="scene">
+    <div class="mountains"></div>
+
+    <!-- Casa como background-image (treme pelo transform da div) -->
+    <div class="house-wrapper" id="houseWrapper"></div>
+
+    <!-- Chão (sobre a casa, efeito de profundidade) -->
+    <div class="ground" id="ground"></div>
+
+    <!-- Rachaduras no chão -->
+    <div class="ground-cracks" id="groundCracks">
+      <div class="crack crack-1"></div>
+      <div class="crack crack-2"></div>
+      <div class="crack crack-3"></div>
+    </div>
+  </div>
+
+  <!-- Interface -->
+  <div class="ui-overlay">
+
+    <!-- Painel Esquerdo: Intensidade -->
+    <div class="intensity-box left-panel">
+      <div class="intensity-number" id="magnitudeNumber">0.0</div>
+      <div class="intensity-label-text">Richter</div>
+    </div>
+
+    <!-- Centro: Controles -->
+    <div class="center-controls">
+
+      <!-- Slider + Sismógrafo lado a lado -->
+      <div class="controls-row">
+        <div class="slider-section">
+          <div class="slider-label">Controle de Magnitude</div>
+          <div class="slider-container">
+            <span class="slider-min">0</span>
+            <div class="slider-wrap">
+              <input type="range" id="magnitudeSlider"
+                     min="0" max="9" step="0.1" value="0">
+            </div>
+            <span class="slider-max">9</span>
+          </div>
+          <div class="slider-value-display">
+            M = <span id="sliderValue">0.0</span>
+          </div>
+        </div>
+
+        <div class="seismograph-container">
+          <div class="seismo-label">Sismógrafo</div>
+          <canvas id="seismograph" width="260" height="62"></canvas>
+        </div>
+      </div>
+
+      <!-- Botões abaixo -->
+      <div class="buttons">
+        <button id="startBtn" class="btn btn-start">
+          <span>▶</span> Iniciar Terremoto
+        </button>
+        <button id="stopBtn" class="btn btn-stop" disabled>
+          <span>■</span> Parar
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Painel Direito: Fórmula -->
+    <div class="formula-box right-panel">
+      <div class="formula-main">
+        M = log<sub>10</sub>(A) + 3 · log<sub>10</sub>(8 · Δt) − 2,92
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
